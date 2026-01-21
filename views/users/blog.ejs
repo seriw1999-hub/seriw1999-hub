@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/nmodule/bootstrap/dist/css/bootstrap.min.css">
+
+    <title>Document</title>
+</head>
+
+<body>
+
+    <%- include('../partials/nav.ejs') %>
+
+        <div class="row">
+            <div class="col-3">
+                <div class="list-group">
+                    <% for( let i=0; i < contents.length; i++ ) { %>
+                        <a href="" class="list-group-item list-group-item-action">
+                            <%= contents[i] %>
+                        </a>
+                        <% } %>
+
+                </div>
+            </div>
+            <div class="col-9">
+                <h1>
+                    <%= title %>
+                </h1>
+                <% products.forEach(element=> { %>
+                    <div class="card mb-3">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <img src="" style="width: 350px;height: 200px;" alt="">
+
+                            </div>
+                            <div class="col-md-8">
+                                <h5>
+                                    <%= element.productName %>
+                                </h5>
+                                <p>
+                                    <%= element.Desc %>
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                    <% }) %>
+
+
+
+                       <%- include('../partials/pagination.ejs') %>
+            </div>
+        </div>
+</body>
+
+</html>
